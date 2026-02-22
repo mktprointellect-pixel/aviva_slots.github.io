@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Bônus Liberado</title>
+
+<style>
+body{
+  margin:0;
+  background:#0d0d0d;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  font-family:Arial, sans-serif;
+  color:white;
+  text-align:center;
+}
+
+h1{
+  font-size:28px;
+  margin-bottom:20px;
+}
+
+.botao{
+  font-size:26px;
+  padding:18px 40px;
+  border-radius:15px;
+  background:gray;
+  cursor:not-allowed;
+  opacity:0.6;
+  transition:0.3s;
+}
+
+.botao.ativo{
+  background:linear-gradient(45deg, #00ff00, #00cc66);
+  cursor:pointer;
+  opacity:1;
+  animation:pulse 1s infinite;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+.confete{
+  position:absolute;
+  width:10px;
+  height:10px;
+  top:-10px;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(720deg);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="texto">🔒 Aguarde... Liberando bônus em <span id="contador">5</span>s</h1>
+
+<div id="botao" class="botao">
+💰 ATIVAR BÔNUS 💰
+</div>
+
+<audio id="som">
+  <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let tempo = 5;
+const contador = document.getElementById("contador");
+const botao = document.getElementById("botao");
+const texto = document.getElementById("texto");
+const som = document.getElementById("som");
+
+const intervalo = setInterval(() => {
+  tempo--;
+  contador.textContent = tempo;
+
+  if(tempo <= 0){
+    clearInterval(intervalo);
+    texto.innerHTML = "💥 BÔNUS LIBERADO! 💥";
+    botao.classList.add("ativo");
+    botao.style.cursor = "pointer";
+
+    som.play();
+
+    if(navigator.vibrate){
+      navigator.vibrate([200,100,200]);
+    }
+
+    iniciarConfete();
+  }
+},1000);
+
+botao.addEventListener("click", () => {
+  if(botao.classList.contains("ativo")){
+    window.location.href="SEULINKAQUI";
+  }
+});
+
+function iniciarConfete(){
+  setInterval(() => {
+    const confete = document.createElement("div");
+    confete.classList.add("confete");
+
+    confete.style.left = Math.random()*100 + "vw";
+    confete.style.backgroundColor =
+      "hsl(" + Math.random()*360 + ",100%,50%)";
+    confete.style.animationDuration =
+      (Math.random()*3+2)+"s";
+
+    document.body.appendChild(confete);
+
+    setTimeout(()=>{ confete.remove(); },5000);
+  },150);
+}
+</script>
+
+</body>
+</html>
